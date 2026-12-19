@@ -61,7 +61,8 @@ tests/          Jest + Supertest API tests against a real PostgreSQL
 |---|---|
 | `npm run dev` | watch mode |
 | `npm run build` / `npm start` | compile to `dist/` then run |
-| `npm test` | Jest + coverage — **needs PostgreSQL** (`docker compose up -d db`) |
+| `npm run test:unit` | unit tests only, no DB — run before every commit |
+| `npm test` | full suite + coverage — **needs PostgreSQL**: `docker compose up -d db`, then `npm test -- --runInBand`, then `docker compose down` |
 | `npm run typecheck` | `tsc --noEmit` |
 | `npm run lint` / `npm run lint:fix` | ESLint over `src` + `tests` |
 | `npm run format` | Prettier |
