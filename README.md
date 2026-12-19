@@ -1,6 +1,6 @@
 # BookShelf API
 
-[![CI](https://github.com/bookshelf-web/bookshelf-api/actions/workflows/ci.yml/badge.svg)](https://github.com/bookshelf-web/bookshelf-api/actions/workflows/ci.yml)
+[![CI](https://github.com/Tsundoku-books/bookshelf-api/actions/workflows/ci.yml/badge.svg)](https://github.com/Tsundoku-books/bookshelf-api/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 ![Node.js](https://img.shields.io/badge/Node.js-18+-339933?logo=nodedotjs&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)
@@ -10,7 +10,7 @@ REST API for managing a personal book library, built with Node.js, TypeScript,
 Express, TypeORM and PostgreSQL.
 
 - **Live API:** <https://bookshelf-api-wfzs.onrender.com> (Swagger UI at `/api-docs`)
-- **Frontend:** [bookshelf-frontend](https://github.com/bookshelf-web/bookshelf-frontend),
+- **Frontend:** [bookshelf-frontend](https://github.com/Tsundoku-books/bookshelf-frontend),
   live at <https://tsundoku-books.github.io/bookshelf-frontend/>
 
 > The demo runs on Render's free tier and sleeps when idle, so the first request
@@ -239,7 +239,7 @@ tests/
 ## Frontend
 
 The web client lives in a separate repository:
-[bookshelf-web/bookshelf-frontend](https://github.com/bookshelf-web/bookshelf-frontend).
+[Tsundoku-books/bookshelf-frontend](https://github.com/Tsundoku-books/bookshelf-frontend).
 To run both locally, start this API (port `3000`) and then the frontend's dev
 server, which proxies `/api` to it and serves the app at
 <http://localhost:5173>. When hosting the frontend elsewhere,

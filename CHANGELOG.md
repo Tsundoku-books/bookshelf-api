@@ -121,5 +121,5 @@ First tagged version (pre-1.0; improvements ongoing): JWT auth, book CRUD with
 filtering/pagination, reading status with automatic timestamps, per-user data
 isolation, reading statistics, Swagger docs, Docker/Render deployment.
 
-[Unreleased]: https://github.com/bookshelf-web/bookshelf-api/compare/v0.1.0...HEAD
-[0.1.0]: https://github.com/bookshelf-web/bookshelf-api/releases/tag/v0.1.0
+[Unreleased]: https://github.com/Tsundoku-books/bookshelf-api/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/Tsundoku-books/bookshelf-api/releases/tag/v0.1.0

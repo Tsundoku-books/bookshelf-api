@@ -24,8 +24,8 @@ the user, not automatic.
 - Add a fresh empty `## [Unreleased]` above it.
 - Update the link references at the bottom:
   ```
-  [Unreleased]: https://github.com/bookshelf-web/bookshelf-api/compare/vX.Y.Z...HEAD
-  [X.Y.Z]: https://github.com/bookshelf-web/bookshelf-api/releases/tag/vX.Y.Z
+  [Unreleased]: https://github.com/Tsundoku-books/bookshelf-api/compare/vX.Y.Z...HEAD
+  [X.Y.Z]: https://github.com/Tsundoku-books/bookshelf-api/releases/tag/vX.Y.Z
   ```
 - Keep entries grouped under `Added` / `Changed` / `Fixed` / `Removed`, and mark
   anything that changes the HTTP contract as **BREAKING (API)**.
