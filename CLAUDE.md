@@ -12,23 +12,7 @@ The project is intentionally **pre-1.0**.
 
 ## Layout
 
-```
-src/
-  config/       env.ts (Zod-validated config), database.ts, swagger.ts
-  middlewares/  authMiddleware, errorHandler (+ notFoundHandler), validate
-  shared/       errors.ts (AppError hierarchy), asyncHandler.ts, jwt.ts
-  models/       TypeORM entities: User, Book
-  modules/<feature>/
-                <feature>Controller.ts  - plain object of async handlers
-                <feature>Service.ts     - static class, business logic
-                <feature>Routes.ts      - router + validate + asyncHandler + swagger
-                <feature>Schemas.ts     - Zod schemas + inferred input types
-  types/        books.ts (BookStatus enum), express/index.d.ts (req.userId)
-  routes.ts     mounts the feature routers under /api
-  app.ts        Express wiring (helmet, cors, json, routes, swagger, 404, errors)
-  server.ts     entry point
-tests/          Jest + Supertest API tests against a real PostgreSQL
-```
+Feature modules live in `src/modules/<feature>/` (controller, service, routes, schemas).
 
 ## Conventions (follow these when changing code)
 
@@ -82,8 +66,9 @@ CI (`.github/workflows/ci.yml`) runs lint + typecheck + tests (Postgres service,
 ## Gotchas
 
 - Running the tests needs PostgreSQL; see the `db-and-tests` skill.
-- `master` protection is defined in `.github/rulesets/protect-master.json` but has to be imported by a repo
-  admin (*Settings → Rules → Rulesets → Import*); the `gh` account here cannot apply it.
+- `master` protection is the "Protect master" ruleset (active, mirrors `.github/rulesets/protect-master.json`):
+  it blocks deletion and force-push only. Direct pushes are allowed and CI is not a required check. Keep the
+  JSON in sync if the ruleset changes.
 - Schema changes need a migration in `src/migrations` (`npm run migration:generate`); `DB_SYNC` no longer
   exists. Migrations run on startup outside `NODE_ENV=test`.
 - Payments are **simulated only** and must stay that way: never add a real payment SDK (ESLint blocks it), never
