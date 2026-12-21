@@ -2,9 +2,10 @@
 
 ## What this is
 
-REST API for a personal book library. Node.js + TypeScript + Express + TypeORM +
-PostgreSQL. JWT auth, per-user data isolation, book CRUD with filtering/pagination,
-reading status with automatic timestamps, reading statistics, Swagger docs.
+REST API for BookShelf: personal libraries with reading status and statistics, a
+shared book catalog, a used-book marketplace with simulated payments, accounts with
+roles and companies, an audit log and a playground of switchable test bugs.
+Node.js + TypeScript + Express + TypeORM + PostgreSQL, JWT auth, Swagger docs.
 Deployed on Render; the frontend lives in a separate repo (`bookshelf-frontend`,
 GitHub Pages).
 
@@ -17,9 +18,7 @@ Code is split into bounded contexts in `src/contexts/<context>/`, each with its 
 
 ## Conventions (follow these when changing code)
 
-- **Errors:** services throw `AppError` subclasses (`NotFoundError`,
-  `ConflictError`, `UnauthorizedError`, `BadRequestError`, `ValidationError`) from
-  `src/shared/errors.ts`. The central `errorHandler` turns them into
+- **Errors:** services throw the `AppError` subclasses in `src/shared/errors.ts`. The central `errorHandler` turns them into
   `{ error, code, details? }` with `code` in `SCREAMING_SNAKE_CASE`. Never build
   error responses by hand in a controller.
 - **Async route handlers:** always wrap with `asyncHandler(...)` in the route file

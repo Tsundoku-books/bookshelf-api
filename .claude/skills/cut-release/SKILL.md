@@ -27,7 +27,7 @@ the user, not automatic.
   [Unreleased]: https://github.com/Tsundoku-books/bookshelf-api/compare/vX.Y.Z...HEAD
   [X.Y.Z]: https://github.com/Tsundoku-books/bookshelf-api/releases/tag/vX.Y.Z
   ```
-- Keep entries grouped under `Added` / `Changed` / `Fixed` / `Removed`, and mark
+- Keep entries grouped under `Added` / `Changed` / `Fixed` / `Removed` / `Security`, and mark
   anything that changes the HTTP contract as **BREAKING (API)**.
 
 ## 3. Bump the version
@@ -61,14 +61,8 @@ not move or delete a published tag.
 
 ## 6. GitHub Release
 
-`gh release create` requires an account with write access. The `gh` CLI in this
-environment is read-only on the repo, so unless the user has re-authenticated:
-
-- Tell the user to create the Release from tag `vX.Y.Z` in the GitHub UI.
-- Notes = the `[X.Y.Z]` section of `CHANGELOG.md`.
-- Mark it **pre-release** while the project is < 1.0.
-
-If write access is available:
+Notes = the `[X.Y.Z]` section of `CHANGELOG.md`; mark it **pre-release** while
+the project is < 1.0. Run `gh auth switch --user "$(git config user.name)"` first:
 
 ```
 gh release create vX.Y.Z --title "vX.Y.Z" --notes-file <changelog section> --prerelease

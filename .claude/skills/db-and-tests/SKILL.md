@@ -9,9 +9,7 @@ description: >-
 # Database & tests
 
 The API tests are **integration tests** (Supertest against `src/app`) that need a
-real PostgreSQL. There is currently **no local Postgres or Docker** on the
-development machine, so day to day the suite runs in CI. Use these steps when a
-database is available.
+real PostgreSQL. Locally it runs in Docker through `docker compose`.
 
 ## Start PostgreSQL
 
@@ -78,9 +76,9 @@ handler, and the error handler — everything except the actual queries.
   client it wraps, so if two "users" share one client the second login
   overwrites the first token and assertions read the wrong user's data. Any
   multi-user test must build a separate `new ApiClient()` +
-  `new AuthHelper(client)` per user. (This bit the two user-isolation tests.)
-- **Parallel workers + `TRUNCATE`.** The cleanup helper truncates `books` and
-  `users`; with parallel jest workers on one database this is racy. `--runInBand`
+  `new AuthHelper(client)` per user.
+- **Parallel workers + `TRUNCATE`.** The cleanup helper truncates every table;
+  with parallel jest workers on one database this is racy. `--runInBand`
   avoids it.
 - `cleanupTestDatabase` only truncates if `AppDataSource.isInitialized`, so the
   first `setupTestDatabase` must run in `beforeAll`.
