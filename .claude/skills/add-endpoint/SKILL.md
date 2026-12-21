@@ -8,17 +8,22 @@ description: >-
 
 # Adding an endpoint to the BookShelf API
 
-Follow the same layering every existing module uses. Read one existing module
-first (`src/modules/books/` is the most complete) and mirror it.
+Follow the same layering every existing feature uses. Read one first
+(`src/contexts/library/books/` is the most complete) and mirror it.
 
 ## 1. Decide where it lives
 
-- New operation on an existing resource -> add to that module
-  (`src/modules/<feature>/`).
-- New resource -> create `src/modules/<feature>/` with the four files below and
-  register it in `src/routes.ts` (`routes.use('/<feature>', <feature>Routes)`).
-- New persisted resource -> also add a TypeORM entity in `src/models/` and list
-  it in `entities` in `src/config/database.ts`.
+- New operation on an existing resource -> add to that feature folder
+  (`src/contexts/<context>/<feature>/`).
+- New resource in an existing context -> create `src/contexts/<context>/<feature>/`
+  with the four files below and mount it in that context's `routes.ts`, behind
+  the same middleware chain as its siblings.
+- New context -> create `src/contexts/<context>/` with `routes.ts` and an
+  `index.ts` that exports its routes, then mount them in `src/routes.ts`. Other
+  contexts may import only from its `index.ts`.
+- New persisted resource -> also add a TypeORM entity in the context's
+  `models/`, list it in `entities` in `src/config/database.ts`, and add a
+  migration (`npm run migration:generate`; follow the `db-migrations` skill).
 
 ## 2. Schema — `<feature>Schemas.ts`
 

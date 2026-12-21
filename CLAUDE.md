@@ -12,7 +12,8 @@ The project is intentionally **pre-1.0**.
 
 ## Layout
 
-Feature modules live in `src/modules/<feature>/` (controller, service, routes, schemas).
+Code is split into bounded contexts in `src/contexts/<context>/`, each with its own `routes.ts`,
+`models/` and an `index.ts` that is its public surface: other contexts import only from that `index.ts`.
 
 ## Conventions (follow these when changing code)
 
