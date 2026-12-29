@@ -74,3 +74,7 @@ CI (`.github/workflows/ci.yml`) runs lint + typecheck + tests (Postgres service,
 - Payments are **simulated only** and must stay that way: never add a real payment SDK (ESLint blocks it), never
   make the Pix code a valid BR Code, and keep production off unless `ALLOW_SIMULATED_PAYMENTS=true`.
   See `docs/architecture.md`.
+
+## Board
+
+Work is tracked in the Dandori project `TSD`, shared by the API and the frontend. Every card gets an `epic` saying where it lands: `API`, `Frontend` or `API + Frontend`.
